@@ -11,7 +11,7 @@ from MetaverseSDK.MetaverseUI.MFluentWidgets.MColorPickerButton import NoMaskCol
 from MetaverseSDK.MetaverseUI.MFluentWidgets.MLayoutSettingCard import LayoutSettingCard, LayoutSwitchButtonSettingCard, \
     LayoutHyperlinkButtonSettingCard, LayoutDangerButtonSettingCard, LayoutHyperlinkLabelSettingCard, \
     LayoutButtonSettingCard, LayoutPrimaryButtonSettingCard, LayoutComboBoxSettingCard
-from MetaverseSDK.MetaverseUI.MFluentWidgets.MTableWidget import RoundedTableListWidget
+from MetaverseSDK.MetaverseUI.MFluentWidgets.MTableWidget import RoundedTableWidget
 from MetaverseSDK.MetaverseUI.MWidgets.MStackedWidget import PopUpAniUpDownStackedWidget, \
     PageLeftRightStackedWidget, PageFreezeUpDownStackedWidget
 from MetaverseSDK.MetaverseUI.MFluentWidgets.MTreeWidget import AllKeyProhibitedTreeWidget
@@ -416,7 +416,7 @@ class UiMixin(_MixinBase):
         layout = QHBoxLayout(self.PIN_Manage)
 
         # 圆角表格列表控件
-        self.pin_table = RoundedTableListWidget()
+        self.pin_table = RoundedTableWidget()
 
         # 设置行列
         self.pin_table.setColumnCount(1)
@@ -448,7 +448,7 @@ class UiMixin(_MixinBase):
         layout = QHBoxLayout(self.PresetScripts_Manage)
 
         # 圆角表格列表控件
-        self.preset_scripts_table = RoundedTableListWidget()
+        self.preset_scripts_table = RoundedTableWidget()
 
         # 设置行列
         self.preset_scripts_table.setColumnCount(4)
@@ -482,7 +482,7 @@ class UiMixin(_MixinBase):
         layout = QHBoxLayout(self.ConfigFile_Manage)
 
         # 圆角表格列表控件
-        self.config_table = RoundedTableListWidget()
+        self.config_table = RoundedTableWidget()
 
         # 设置行列
         self.config_table.setColumnCount(2)
@@ -514,7 +514,7 @@ class UiMixin(_MixinBase):
         layout = QHBoxLayout(self.Venv)
 
         # 圆角表格列表控件
-        self.venv_table = RoundedTableListWidget()
+        self.venv_table = RoundedTableWidget()
 
         # 设置行列
         self.venv_table.setColumnCount(7)
@@ -551,7 +551,7 @@ class UiMixin(_MixinBase):
         layout = QHBoxLayout(self.EmbEnv)
 
         # 圆角表格列表控件
-        self.emb_table = RoundedTableListWidget()
+        self.emb_table = RoundedTableWidget()
 
         # 设置行列
         self.emb_table.setColumnCount(5)
@@ -584,7 +584,7 @@ class UiMixin(_MixinBase):
         layout = QHBoxLayout(self.BaseEnv)
 
         # 圆角表格列表控件
-        self.python_table = RoundedTableListWidget()
+        self.python_table = RoundedTableWidget()
 
         # 设置行列
         self.python_table.setColumnCount(4)

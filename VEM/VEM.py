@@ -9,6 +9,7 @@ import darkdetect
 import psutil
 import pywintypes
 from MetaverseSDK.MetaverseAPI.Url import UrlBuilder
+from MetaverseSDK.MetaverseTool import OpenFile
 from MetaverseSDK.MetaverseTool.Config import JsonConfigTool
 from MetaverseSDK.MetaverseUI.MCore.MPool.MBaseIconPool import BIP
 from MetaverseSDK.MetaverseUI.MCore.MPool.MBasePixmapPool import BPP
@@ -150,7 +151,7 @@ class MainUI(UiMixin,UpdateMixin,FluentWindow):
         self.emb_notification_text = ''
 
         # 版本
-        self.VEM_Version = "v1.17.3"
+        self.VEM_Version = "v1.17.4"
         self.CMD_Version = "v0.9.7"
 
         # 配置文件
@@ -2766,6 +2767,7 @@ class MainUI(UiMixin,UpdateMixin,FluentWindow):
             Action(FluentIcon.EDIT, '编辑名称', triggered=self.edit_venv_name),
             Action(FluentIcon.EDIT, '编辑启动参数', triggered=self.edit_venv_startup_parameters),
             Action(FluentIcon.FOLDER, '打开环境位置',triggered=self.open_venv_path),
+            Action(FluentIcon.DOCUMENT, '打开配置文件', triggered=self.open_cfg_file),
             Action(FluentIcon.CUT, '迁移环境', triggered=self.migration_venv),
             Action(FluentIcon.ADD, '创建环境', triggered=lambda: self.add_jump("venv")),
             Action(FluentIcon.DELETE, '卸载', triggered=self.delete_venv_folder),
@@ -3594,6 +3596,16 @@ class MainUI(UiMixin,UpdateMixin,FluentWindow):
             row = self.venv_table.currentRow()
             item = self.venv_table.item(row, 2)
             QDesktopServices.openUrl(QUrl.fromLocalFile(item.text()))
+        except Exception as a:
+            print(a)
+
+    # 打开配置文件
+    def open_cfg_file(self):
+        try:
+            # 获取当前所在行
+            row = self.venv_table.currentRow()
+            item = self.venv_table.item(row, 3)
+            OpenFile.open_notepad(item.text())
         except Exception as a:
             print(a)
 
@@ -4792,4 +4804,4 @@ if __name__ == "__main__":
 # 安装-批量
 # MF 图标不支持修改颜色
 
-# 迁移venv
+# 会删除整个文件夹
