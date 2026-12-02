@@ -222,6 +222,8 @@ class MainUI(UiMixin,UpdateMixin,FluentWindow):
         self.mandatory_update_CMD_switch = JCP.get("config.json", ["setting","refresh_CMD"], False)
         # 启用手动更新CMD
         self.enable_manual_update_CMD_switch = JCP.get("config.json", ["setting","manual_CMD"], False)
+        # 启用外部CMD
+        self.enable_cmd_external_CMD_switch = JCP.get("config.json", ["setting","external_CMD"], False)
         # 启用CMD重启
         self.enable_cmd_reload_CMD_switch = JCP.get("config.json", ["setting","reload_CMD"], False)
         # 启用CMD弹出
@@ -586,6 +588,8 @@ class MainUI(UiMixin,UpdateMixin,FluentWindow):
                 self.manual_update_button.setEnabled(False)
                 # 禁用弹出按钮
                 self.cmd_pop_up_button.setEnabled(False)
+                # 禁用外部按钮
+                self.cmd_external_button.setEnabled(False)
                 # 禁用重启按钮
                 self.cmd_reload_button.setEnabled(False)
                 # 禁用全屏按钮
@@ -607,6 +611,8 @@ class MainUI(UiMixin,UpdateMixin,FluentWindow):
                 self.manual_update_button.setEnabled(False)
                 # 禁用弹出按钮
                 self.cmd_pop_up_button.setEnabled(False)
+                # 禁用外部按钮
+                self.cmd_external_button.setEnabled(False)
                 # 禁用重启按钮
                 self.cmd_reload_button.setEnabled(False)
                 # 禁用全屏按钮
@@ -629,6 +635,8 @@ class MainUI(UiMixin,UpdateMixin,FluentWindow):
                 self.manual_update_button.setEnabled(False)
                 # 禁用弹出按钮
                 self.cmd_pop_up_button.setEnabled(False)
+                # 禁用外部按钮
+                self.cmd_external_button.setEnabled(False)
                 # 禁用重启按钮
                 self.cmd_reload_button.setEnabled(False)
                 # 禁用全屏按钮
@@ -651,6 +659,11 @@ class MainUI(UiMixin,UpdateMixin,FluentWindow):
             if self.enable_cmd_pop_up_CMD_switch:
                 # 解禁弹出按钮
                 self.cmd_pop_up_button.setEnabled(True)
+
+            # 启用外部CMD
+            if self.enable_cmd_external_CMD_switch:
+                # 解禁外部按钮
+                self.cmd_external_button.setEnabled(True)
 
             # 启用CMD重启
             if self.enable_cmd_reload_CMD_switch:
@@ -1388,6 +1401,25 @@ class MainUI(UiMixin,UpdateMixin,FluentWindow):
                 self.select_console.pop_up(True)
             else:
                 self.select_console.pop_up()
+
+    # 外部打开控制台
+    def external_console(self):
+        try:
+            self.select_console.open_external()
+            InfoBar.success(
+                title="成功",
+                content=f"外部控制台已打开",
+                parent=self,
+                position=InfoBarPosition.TOP
+            )
+        except Exception as a:
+            print(a)
+            InfoBar.warning(
+                title="警告",
+                content=f"没有可用的控制台",
+                parent=self,
+                position=InfoBarPosition.TOP
+            )
 
     # 重启控制台
     def reload_console(self):
@@ -2231,6 +2263,37 @@ class MainUI(UiMixin,UpdateMixin,FluentWindow):
                 self.select_cmd.pop_up(True)
             else:
                 self.select_cmd.pop_up()
+
+    # 外部打开CMD
+    def external_CMD(self):
+        try:
+            item = self.venv_tree.currentItem()
+            data = item.data(0, Qt.UserRole)
+
+            parameter = data.get("start_parameter")
+            if os.path.exists(parameter):
+                self.select_cmd.open_external(parameter)
+                InfoBar.success(
+                    title="成功",
+                    content=f"外部CMD已打开",
+                    parent=self,
+                    position=InfoBarPosition.TOP
+                )
+            else:
+                InfoBar.error(
+                    title="错误",
+                    content=f"启动参数失效",
+                    parent=self,
+                    position=InfoBarPosition.TOP
+                )
+        except Exception as a:
+            print(a)
+            InfoBar.warning(
+                title="警告",
+                content=f"没有可用的CMD",
+                parent=self,
+                position=InfoBarPosition.TOP
+            )
 
     # 打开添加便携式环境窗口
     def open_add_emb_window(self):
@@ -4805,3 +4868,5 @@ if __name__ == "__main__":
 # MF 图标不支持修改颜色
 
 # 会删除整个文件夹
+
+# 更改继承

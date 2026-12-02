@@ -183,6 +183,15 @@ class UiMixin(_MixinBase):
         # 控制栏弹簧
         cmd_console_card_vlayout.addItem(QSpacerItem(20, 40, QSizePolicy.Expanding, QSizePolicy.Expanding))
 
+        # 外部打开
+        self.cmd_external_button = ToolButton()
+        self.cmd_external_button.setToolTip("外部打开")
+        self.cmd_external_button.installEventFilter(ToolTipFilter(self.cmd_external_button))
+        self.cmd_external_button.setIcon(FluentIcon.SHARE)
+        self.cmd_external_button.clicked.connect(self.external_CMD)
+        cmd_console_card_vlayout.addWidget(self.cmd_external_button)
+        self.cmd_external_button.setEnabled(False)
+
         # 重启按钮
         self.cmd_reload_button = ToolButton()
         self.cmd_reload_button.setToolTip("重启")
@@ -356,6 +365,15 @@ class UiMixin(_MixinBase):
 
         # 控制栏弹簧
         cmd_console_card_vlayout.addItem(QSpacerItem(20, 40, QSizePolicy.Expanding, QSizePolicy.Expanding))
+
+        # 外部按钮
+        self.console_external_button = ToolButton()
+        self.console_external_button.setToolTip("外部打开")
+        self.console_external_button.installEventFilter(ToolTipFilter(self.console_external_button))
+        self.console_external_button.setIcon(FluentIcon.SHARE)
+        self.console_external_button.clicked.connect(self.external_console)
+        cmd_console_card_vlayout.addWidget(self.console_external_button)
+        self.console_external_button.setEnabled(self.enable_cmd_external_CMD_switch)
 
         # 重启按钮
         self.console_reload_button = ToolButton()
@@ -1917,6 +1935,11 @@ class UiMixin(_MixinBase):
         card = LayoutSwitchButtonSettingCard(FluentIcon.COMMAND_PROMPT, "启用CMD弹出", "允许CMD弹出为正常窗口")
         card.setChecked(self.enable_cmd_pop_up_CMD_switch)
         card.checkedChanged.connect(self.update_pop_up_CMD)
+        self.setting_view_layout.addWidget(card)
+        # 启用外部打开CMD
+        card = LayoutSwitchButtonSettingCard(FluentIcon.COMMAND_PROMPT, "启用外部打开", "允许打开外部CMD")
+        card.setChecked(self.enable_cmd_external_CMD_switch)
+        card.checkedChanged.connect(self.update_external_CMD)
         self.setting_view_layout.addWidget(card)
         # CMD自动配置模式卡片
         card = LayoutComboBoxSettingCard(FluentIcon.COMMAND_PROMPT,"CMD自动配置模式","内部创建器自动配置时调用的CMD")
