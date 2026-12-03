@@ -16,6 +16,7 @@ from MetaverseSDK.MetaverseUI.MCore.MPool.MBasePixmapPool import BPP
 from MetaverseSDK.MetaverseUI.MCore.MPool.MBaseSoundPool import BSP
 from MetaverseSDK.MetaverseUI.MCore.MPool.MSvgIconPool import SIP
 from MetaverseSDK.MetaverseUI.MCore.MThread.MFileWorker import DeleteFolder, CutFolderThread
+from MetaverseSDK.MetaverseUI.MCore.MThread.MSearchWorker import FileSearch
 from MetaverseSDK.MetaverseUI.MCore.MThread.MUnzipWorker import UnzipWorker, UnzipWorkerByte
 from MetaverseSDK.MetaverseUI.MFluentWidgets.MIndeterminateProgressBarDialog import IndeterminateProgressBarDialog
 from MetaverseSDK.MetaverseUI.MReviseWidgets.MLabel import BodyLabel
@@ -1734,7 +1735,6 @@ class MainUI(UiMixin,UpdateMixin,FluentWindow):
         except Exception as a:
             print(a)
 
-
     # 添加环境变量基础环境
     def add_env_var_python(self):
         try:
@@ -1778,6 +1778,61 @@ class MainUI(UiMixin,UpdateMixin,FluentWindow):
                 parent=self,
                 position=InfoBarPosition.TOP
             )
+
+    # 打开搜索基础环境窗口
+    def open_search_python_window(self):
+        python_dir = QFileDialog.getExistingDirectory(
+            self,
+            "选择搜索路径",
+            "C:/"
+        )
+        if python_dir != '':
+            self.search_python_path_line.setText(python_dir)
+
+    # 搜索基础环境
+    def search_python(self):
+        try:
+            dialog = DualRingIndeterminateProgressRingDialog("搜索基础环境...",self)
+            dialog.show()
+
+            self.python_search_thread = FileSearch(self.search_python_path_line.text(),"python.exe")
+            self.python_search_thread.finished_signal.connect(lambda env:self.search_python_success(dialog,self.python_search_thread,env))
+            self.python_search_thread.error_signal.connect(lambda err:self.batch_error(err,dialog,self.python_search_thread))
+            self.python_search_thread.start()
+
+        except Exception as a:
+            print(a)
+
+    # 重置搜索基础环境
+    def reset_python(self):
+        self.search_python_path_line.setText("")
+        self.search_python_path_combox.setText("")
+        self.search_python_path_combox.clear()
+
+    # 搜索基础环境成功
+    def search_python_success(self,dialog,thread,env_var):
+        try:
+            dialog.accept()
+            dialog.deleteLater()
+            thread.deleteLater()
+
+            self.search_python_path_combox.clear()
+
+            for i in env_var:
+                self.search_python_path_combox.addItem(i, SIP.get("Python"))
+
+            InfoBar.success(
+                title="成功",
+                content=f"搜索到 {len(env_var)} 个解释器",
+                parent=self,
+                position=InfoBarPosition.TOP
+            )
+
+            # 播放音效 操作完成音效未禁用
+            if self.play_sound and not self.play_sound_operation_completed:
+                BSP.play("OperationCompleted")
+        except Exception as a:
+            print(a)
 
     # 打开添加虚拟环境窗口
     def open_add_venv_window(self):

@@ -602,8 +602,7 @@ class PythonFinderThread(QThread):
                 capture_output=True,
                 text=True,
                 encoding="gbk",
-                creationflags=subprocess.CREATE_NO_WINDOW,
-                env=os.environ
+                creationflags=subprocess.CREATE_NO_WINDOW
             )
 
             paths = [
