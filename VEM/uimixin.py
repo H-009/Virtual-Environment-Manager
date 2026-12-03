@@ -1090,20 +1090,20 @@ class UiMixin(_MixinBase):
         add_card_layout.addWidget(BodyLabel("解释器:"))
         self.env_python_path_combox = ComboBox()
         self.env_python_path_combox.setSizePolicy(QSizePolicy.Expanding,QSizePolicy.Fixed)
-        self.add_python_path_button = ToolButton(FluentIcon.SEARCH)  # 图标按钮
-        self.add_python_path_button.clicked.connect(self.match_python)
+        self.env_python_path_button = ToolButton(FluentIcon.SEARCH)  # 图标按钮
+        self.env_python_path_button.clicked.connect(self.match_python)
         add_card_layout.addWidget(self.env_python_path_combox)
-        add_card_layout.addWidget(self.add_python_path_button)
+        add_card_layout.addWidget(self.env_python_path_button)
         button_layout = QHBoxLayout() # 按钮布局
-        self.add_python_button = PrimaryPushButton("添加")
-        self.add_python_button.setFixedSize(100,30)
-        self.add_python_button.clicked.connect(self.add_env_var_python)
-        self.reset_python_button = PushButton("重置")
-        self.reset_python_button.setFixedSize(100,30)
-        self.reset_python_button.clicked.connect(self.env_python_path_combox.clear)
+        self.env_python_button = PrimaryPushButton("添加")
+        self.env_python_button.setFixedSize(100,30)
+        self.env_python_button.clicked.connect(self.add_env_var_python)
+        self.reset_python_env_button = PushButton("重置")
+        self.reset_python_env_button.setFixedSize(100,30)
+        self.reset_python_env_button.clicked.connect(self.env_python_path_combox.clear)
         button_layout.addItem(QSpacerItem(20, 50, QSizePolicy.Expanding, QSizePolicy.Fixed))  # 居中间隔弹簧
-        button_layout.addWidget(self.add_python_button)
-        button_layout.addWidget(self.reset_python_button)
+        button_layout.addWidget(self.env_python_button)
+        button_layout.addWidget(self.reset_python_env_button)
         button_layout.addItem(QSpacerItem(20, 20, QSizePolicy.Expanding, QSizePolicy.Fixed))  # 居中弹簧
         add_card_layout_base.addLayout(button_layout)
         add_card_layout_base.addItem(QSpacerItem(20, 20, QSizePolicy.Expanding, QSizePolicy.Expanding))  # 底部弹簧
@@ -1114,23 +1114,23 @@ class UiMixin(_MixinBase):
         add_card_layout = QHBoxLayout()
         add_card_layout_base.addLayout(add_card_layout)
         add_card.setLayout(add_card_layout_base)
-        add_card_layout.addWidget(BodyLabel("解释器路径:"))
-        self.add_python_path_line = LineEdit()
-        self.add_python_path_line.setPlaceholderText("python.exe")
-        self.add_python_path_button = ToolButton(FluentIcon.FOLDER)  # 图标按钮
-        self.add_python_path_button.clicked.connect(self.open_add_python_window)
-        add_card_layout.addWidget(self.add_python_path_line)
-        add_card_layout.addWidget(self.add_python_path_button)
+        add_card_layout.addWidget(BodyLabel("可用解释器:"))
+        self.search_python_path_line = ComboBox()
+        self.search_python_path_line.setSizePolicy(QSizePolicy.Expanding,QSizePolicy.Fixed)
+        self.search_python_path_button = ToolButton(FluentIcon.SEARCH_MIRROR)  # 图标按钮
+        self.search_python_path_button.clicked.connect(self.open_add_python_window)
+        add_card_layout.addWidget(self.search_python_path_line)
+        add_card_layout.addWidget(self.search_python_path_button)
         button_layout = QHBoxLayout() # 按钮布局
-        self.add_python_button = PrimaryPushButton("添加")
-        self.add_python_button.setFixedSize(100,30)
-        self.add_python_button.clicked.connect(self.add_python)
-        self.reset_python_button = PushButton("重置")
-        self.reset_python_button.setFixedSize(100,30)
-        self.reset_python_button.clicked.connect(lambda :self.add_python_path_line.setText(""))
+        self.add_python_search_button = PrimaryPushButton("添加")
+        self.add_python_search_button.setFixedSize(100,30)
+        self.add_python_search_button.clicked.connect(self.add_python)
+        self.reset_python_search_button = PushButton("重置")
+        self.reset_python_search_button.setFixedSize(100,30)
+        self.reset_python_search_button.clicked.connect(lambda :self.search_python_path_line.setText(""))
         button_layout.addItem(QSpacerItem(20, 50, QSizePolicy.Expanding, QSizePolicy.Fixed))  # 居中间隔弹簧
-        button_layout.addWidget(self.add_python_button)
-        button_layout.addWidget(self.reset_python_button)
+        button_layout.addWidget(self.add_python_search_button)
+        button_layout.addWidget(self.reset_python_search_button)
         button_layout.addItem(QSpacerItem(20, 20, QSizePolicy.Expanding, QSizePolicy.Fixed))  # 居中弹簧
         add_card_layout_base.addLayout(button_layout)
         add_card_layout_base.addItem(QSpacerItem(20, 20, QSizePolicy.Expanding, QSizePolicy.Expanding))  # 底部弹簧
