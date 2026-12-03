@@ -1404,22 +1404,13 @@ class MainUI(UiMixin,UpdateMixin,FluentWindow):
 
     # 外部打开控制台
     def external_console(self):
-        try:
-            self.select_console.open_external()
-            InfoBar.success(
-                title="成功",
-                content=f"外部控制台已打开",
-                parent=self,
-                position=InfoBarPosition.TOP
-            )
-        except Exception as a:
-            print(a)
-            InfoBar.warning(
-                title="警告",
-                content=f"没有可用的控制台",
-                parent=self,
-                position=InfoBarPosition.TOP
-            )
+        subprocess.Popen('cmd.exe', creationflags=subprocess.CREATE_NEW_CONSOLE)
+        InfoBar.success(
+            title="成功",
+            content=f"外部控制台已打开",
+            parent=self,
+            position=InfoBarPosition.TOP
+        )
 
     # 重启控制台
     def reload_console(self):
@@ -2266,31 +2257,22 @@ class MainUI(UiMixin,UpdateMixin,FluentWindow):
 
     # 外部打开CMD
     def external_CMD(self):
-        try:
-            item = self.venv_tree.currentItem()
-            data = item.data(0, Qt.UserRole)
+        item = self.venv_tree.currentItem()
+        data = item.data(0, Qt.UserRole)
 
-            parameter = data.get("start_parameter")
-            if os.path.exists(parameter):
-                self.select_cmd.open_external(parameter)
-                InfoBar.success(
-                    title="成功",
-                    content=f"外部CMD已打开",
-                    parent=self,
-                    position=InfoBarPosition.TOP
-                )
-            else:
-                InfoBar.error(
-                    title="错误",
-                    content=f"启动参数失效",
-                    parent=self,
-                    position=InfoBarPosition.TOP
-                )
-        except Exception as a:
-            print(a)
-            InfoBar.warning(
-                title="警告",
-                content=f"没有可用的CMD",
+        parameter = data.get("start_parameter")
+        if os.path.exists(parameter):
+            subprocess.Popen(f'cmd.exe /k {parameter}', creationflags=subprocess.CREATE_NEW_CONSOLE)
+            InfoBar.success(
+                title="成功",
+                content=f"外部CMD已打开",
+                parent=self,
+                position=InfoBarPosition.TOP
+            )
+        else:
+            InfoBar.error(
+                title="错误",
+                content=f"启动参数失效",
                 parent=self,
                 position=InfoBarPosition.TOP
             )
