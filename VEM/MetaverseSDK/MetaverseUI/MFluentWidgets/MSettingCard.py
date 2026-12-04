@@ -1,7 +1,6 @@
 from qtpy.QtCore import Signal, QPropertyAnimation, Property, Qt
 from qtpy.QtGui import QPainter, QColor
-from qtpy.QtWidgets import QLabel
-from qfluentwidgets import SettingCard, FluentIcon, isDarkTheme, SwitchButton, PushButton, ComboBox
+from qfluentwidgets import SettingCard, FluentIcon, isDarkTheme, SwitchButton, PushButton, ComboBox, IconWidget
 
 
 # 字幕设置卡片
@@ -32,12 +31,12 @@ class AnimationJumpSettingCard(SubtitleSettingCard):
 
     clicked = Signal()
 
-    def __init__(self, icon, title, content=None, parent=None,time=80):
+    def __init__(self, icon, title, content=None, parent=None, time=80):
         super().__init__(icon, title, content, parent)
 
-        self.chevron_icon = QLabel(self)
+        # 使用 IconWidget，自动跟随主题
+        self.chevron_icon = IconWidget(FluentIcon.CHEVRON_RIGHT, self)
         self.chevron_icon.setFixedSize(15, 15)
-        self.chevron_icon.setPixmap(FluentIcon.CHEVRON_RIGHT.icon().pixmap(15, 15))
         self.addWidget(self.chevron_icon)
 
         # 动画相关
@@ -67,7 +66,7 @@ class AnimationJumpSettingCard(SubtitleSettingCard):
         self._anim.setEndValue(target)
         self._anim.start()
 
-    # ---------- 状态事件（驱动动画）----------
+    # ---------- 状态事件 ----------
     def enterEvent(self, e):
         if self.isEnabled():
             self._animate_to(1.0)
@@ -112,22 +111,21 @@ class AnimationJumpSettingCard(SubtitleSettingCard):
 
 # 跳转设置卡片
 class JumpSettingCard(SubtitleSettingCard):
-    """带右箭头的跳转卡片，支持 hover / pressed 三态高亮（不带动画，即时生效）"""
+    """带右箭头的跳转卡片，支持 hover / pressed 三态高亮（不带动画）"""
 
     clicked = Signal()
 
     def __init__(self, icon, title, content=None, parent=None):
         super().__init__(icon, title, content, parent)
 
-        self.chevron_icon = QLabel(self)
+        # 自动跟随主题
+        self.chevron_icon = IconWidget(FluentIcon.CHEVRON_RIGHT, self)
         self.chevron_icon.setFixedSize(15, 15)
-        self.chevron_icon.setPixmap(FluentIcon.CHEVRON_RIGHT.icon().pixmap(15, 15))
         self.addWidget(self.chevron_icon)
 
-        # 三态对应的 alpha 档位（0=普通, 1=hover, 2=pressed）
-        self._state = 0  # 0/1/2
+        self._state = 0  # 0=普通 1=hover 2=pressed
 
-    # ---------- 状态事件（直接赋值，无动画）----------
+    # ---------- 状态事件 ----------
     def enterEvent(self, e):
         if self.isEnabled():
             self._state = 1
@@ -167,7 +165,6 @@ class JumpSettingCard(SubtitleSettingCard):
             base = QColor(0, 0, 0)
             max_a = 16
 
-        # 按下更深，悬停较浅
         alpha = int(max_a * (1.6 if self._state == 2 else 1.0) / 1.6)
         base.setAlpha(alpha)
         painter.setBrush(base)
@@ -176,25 +173,25 @@ class JumpSettingCard(SubtitleSettingCard):
 
 # 简单跳转设置卡片
 class SimpleJumpSettingCard(SubtitleSettingCard):
-    """带右箭头的跳转卡片，支持 hover / pressed 三态高亮（不带动画，即时生效）"""
+    """简洁跳转卡片（无副标题，hover/pressed 三态）"""
 
     clicked = Signal()
 
     def __init__(self, icon, title, content=None, parent=None):
         super().__init__(icon, title, content, parent)
 
+        # 隐藏副标题
         self.contentLabel.hide()
         self.hBoxLayout.setContentsMargins(20, 25, 20, 25)
 
-        self.chevron_icon = QLabel(self)
+        # 自动跟随主题
+        self.chevron_icon = IconWidget(FluentIcon.CHEVRON_RIGHT, self)
         self.chevron_icon.setFixedSize(15, 15)
-        self.chevron_icon.setPixmap(FluentIcon.CHEVRON_RIGHT.icon().pixmap(15, 15))
         self.addWidget(self.chevron_icon)
 
-        # 三态对应的 alpha 档位（0=普通, 1=hover, 2=pressed）
-        self._state = 0  # 0/1/2
+        self._state = 0
 
-    # ---------- 状态事件（直接赋值，无动画）----------
+    # ---------- 状态事件 ----------
     def enterEvent(self, e):
         if self.isEnabled():
             self._state = 1
@@ -234,7 +231,6 @@ class SimpleJumpSettingCard(SubtitleSettingCard):
             base = QColor(0, 0, 0)
             max_a = 16
 
-        # 按下更深，悬停较浅
         alpha = int(max_a * (1.6 if self._state == 2 else 1.0) / 1.6)
         base.setAlpha(alpha)
         painter.setBrush(base)
@@ -322,4 +318,3 @@ class ComboBoxSettingCard(SubtitleSettingCard):
 
     def addItems(self, items):
         self.comboBox.addItems(items)
-

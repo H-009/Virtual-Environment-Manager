@@ -22,6 +22,18 @@ class MetaverseFluentIcon(FluentIconBase, Enum):
     DataBaseSync = "DataBaseSync"
     NewAfferent = "NewAfferent"
     NewEfferent = "NewEfferent"
+    DashBoard = "DashBoard"
+    Server = "Server"
+    Computer = "Computer"
+    DataServer = "DataServer"
+    HardDisk = "HardDisk"
+    Control = "Control"
+    FutureBuild = "FutureBuild"
+    Endless = "Endless"
+    Key = "Key"
+    Application = "Application"
+    Instruction = "Instruction"
+    Send = "Send"
 
     def path(self, theme=Theme.AUTO):
         return f":/MetaverseFluentIcon/{self.value}_{getIconColor(theme)}.svg"

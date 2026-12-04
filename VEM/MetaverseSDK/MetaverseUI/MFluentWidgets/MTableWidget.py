@@ -3,7 +3,7 @@ from qfluentwidgets import TableWidget
 
 
 # 圆角表格列表控件
-class RoundedTableListWidget(TableWidget):
+class RoundedTableWidget(TableWidget):
     def __init__(self,parent=None):
         super().__init__(parent)
 

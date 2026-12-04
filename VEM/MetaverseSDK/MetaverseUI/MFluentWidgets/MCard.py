@@ -1,11 +1,12 @@
-from qtpy.QtCore import QParallelAnimationGroup, QEasingCurve, QAbstractAnimation, QPropertyAnimation
+from qtpy.QtCore import QParallelAnimationGroup, QEasingCurve, QAbstractAnimation, QPropertyAnimation,Qt
 from qtpy.QtWidgets import QSizePolicy
+from qtpy.QtGui import QPainter, QBrush,QColor
 from qfluentwidgets import SimpleCardWidget
 
 
 # 水平折叠卡片
 class HorizontalFoldCard(SimpleCardWidget):
-    def __init__(self, open_width: int = 200, duration: int = 260, parent=None, ):
+    def __init__(self, open_width: int = 200, duration: int = 260, parent=None):
         super().__init__(parent)
         self._open_width = open_width
         self._closed_width = 0
@@ -97,3 +98,17 @@ class HorizontalFoldCard(SimpleCardWidget):
         self.toggle() if on == self._expanded and False else (self.expand(**kw) if on else self.collapse(**kw))
         self._expanded = on
         return on
+
+# 固定颜色卡片
+class FixedColorCard(SimpleCardWidget):
+    def __init__(self,color,parent=None):
+        super().__init__(parent)
+
+        self.color = color
+
+    def paintEvent(self, e):
+        p = QPainter(self)
+        p.setRenderHint(QPainter.Antialiasing)
+        p.setBrush(QBrush(QColor(self.color)))
+        p.setPen(Qt.PenStyle.NoPen)
+        p.drawRoundedRect(self.rect(), self.borderRadius, self.borderRadius)
