@@ -2540,6 +2540,10 @@ class UiMixin(_MixinBase):
         card = LayoutHyperlinkLabelSettingCard(FluentIcon.DICTIONARY,"Git 忽略文件","打开 .gitignore")
         card.setFileUrl(".gitignore")
         self.setting_view_layout.addWidget(card)
+        # 许可证文件卡片
+        card = LayoutHyperlinkLabelSettingCard(FluentIcon.DICTIONARY,"许可证文件","打开 LICENSE")
+        card.setFileUrl("LICENSE")
+        self.setting_view_layout.addWidget(card)
 
         # 间隔弹簧
         self.setting_view_layout.addItem(QSpacerItem(20, 20, QSizePolicy.Fixed, QSizePolicy.Fixed))
