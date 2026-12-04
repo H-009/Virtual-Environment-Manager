@@ -2317,7 +2317,7 @@ class MainUI(UiMixin,UpdateMixin,FluentWindow):
 
         parameter = data.get("start_parameter")
         if os.path.exists(parameter):
-            subprocess.Popen(f'cmd.exe /k {parameter}', creationflags=subprocess.CREATE_NEW_CONSOLE)
+            subprocess.Popen(f'cmd.exe /k "{parameter}"', creationflags=subprocess.CREATE_NEW_CONSOLE)
             InfoBar.success(
                 title="成功",
                 content=f"外部CMD已打开",
